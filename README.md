@@ -58,7 +58,7 @@ Provides a default configuration for [Mago](https://mago.carthage.software) whic
 To make use of Mago, create a `mago.toml` in the root directory that extends the configuration shipped here:
 
 ```toml
-#:schema https://mago.carthage.software/1.51.0/schema.json
+#:schema https://mago.carthage.software/1.69.1/schema.json
 
 extends = "vendor/laminas/internal-tooling/mago/defaults.toml"
 

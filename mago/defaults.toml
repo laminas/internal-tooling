@@ -1,4 +1,4 @@
-#:schema https://mago.carthage.software/1.51.0/schema.json
+#:schema https://mago.carthage.software/1.69.1/schema.json
 
 #
 # Basic Mago Configuration for Laminas & Mezzio Repositories
@@ -6,9 +6,9 @@
 # This configuration can be used and then overridden on a per-project basis by extending this file with
 #
 # `extends = "vendor/laminas/internal-tooling/mago/defaults.toml"`
-# See https://mago.carthage.software/1.51.0/en/guide/configuration/#sharing-configuration-with-extends for more detail.
+# See https://mago.carthage.software/1.69.1/en/guide/configuration/#sharing-configuration-with-extends for more detail.
 #
-# For full documentation, see https://mago.carthage.software/1.51.0/en/tools/overview/
+# For full documentation, see https://mago.carthage.software/1.69.1/en/tools/overview/
 version = "1"
 php-version = "8.2.0"
 
@@ -25,12 +25,30 @@ literal-separator = true
 #
 [formatter]
 preset = "default"
-
-align-assignment-like = true
-
-# Less `?Type`, More `Type|null`
-null-type-hint = "null_pipe_last"
-
+print-width = 120
+tab-width = 4
+use-tabs = false
+end-of-line = "lf"
+single-quote = true
+trailing-comma = true
+remove-trailing-close-tag = true
+control-brace-style = "same_line"
+following-clause-on-newline = false
+closure-brace-style = "same_line"
+function-brace-style = "next_line"
+method-brace-style = "next_line"
+classlike-brace-style = "always_next_line"
+# Temporary legacy Laminas target while the Laminas 4 extra rules are undecided.
+# PER-CS 3 sets these to true; legacy Laminas requires multiline empty bodies.
+inline-empty-control-braces = false
+inline-empty-closure-braces = false
+inline-empty-function-braces = false
+inline-empty-method-braces = false
+inline-empty-constructor-braces = false
+inline-empty-classlike-braces = false
+inline-empty-anonymous-class-braces = false
+method-chain-breaking-style = "next_line"
+first-method-chain-on-new-line = true
 preserve-breaking-member-access-chain = true
 preserve-breaking-member-access-chain-first-method-on-same-line = true
 preserve-breaking-argument-list = true
@@ -39,86 +57,266 @@ preserve-breaking-parameter-list = true
 preserve-breaking-attribute-list = true
 preserve-breaking-conditional-expression = true
 preserve-breaking-condition-expression = true
+preserve-breaking-binary-expression = true
 preserve-redundant-logical-binary-expression-parentheses = true
-
+omit-redundant-arithmetic-binary-expression-parentheses = true
+omit-redundant-bitwise-binary-expression-parentheses = true
+line-before-binary-operator = true
+array-table-style-alignment = false
+align-assignment-like = true
+sort-uses = "alphanumeric-ascending"
+separate-use-types = true
+expand-use-groups = true
+null-type-hint = "null_pipe_last"
+parentheses-in-new-expression = true
+parentheses-around-new-in-member-access = false
+parentheses-in-exit-and-die = true
+parentheses-in-attribute = true
+attributes-order = "alphanumeric-ascending"
+separate-attributes = true
+parameter-attribute-on-new-line = true
+space-after-cast-unary-prefix-operators = true
+space-after-reference-unary-prefix-operator = false
 space-after-logical-not-unary-prefix-operator = true
+space-around-concatenation-binary-operator = true
+space-around-assignment-in-declare = false
+space-before-arrow-function-parameter-list-parenthesis = false
+space-before-closure-parameter-list-parenthesis = true
+space-before-closure-use-clause-parenthesis = true
+opening-tag-on-own-line = true
+empty-line-after-opening-tag = true
+empty-line-after-declare = true
+combine-opening-tag-and-declare = false
+empty-line-after-namespace = true
+empty-line-after-use = true
+empty-line-after-symbols = true
+empty-line-between-same-symbols = true
+empty-line-after-class-like-constant = false
+empty-line-after-class-like-open = false
+empty-line-before-class-like-close = false
+empty-line-after-trait-use = false
+empty-line-after-property = false
+empty-line-after-method = true
+empty-line-before-return = false
+empty-line-before-dangling-comments = true
+separate-class-like-members = true
+separate-trait-use = true
+indent-heredoc = true
+uppercase-literal-keyword = false
+sort-class-methods = false
+always-break-named-arguments-list = false
+align-named-arguments = false
+
 
 #
 # Linter Configuration
 #
 [linter]
+minimum-fail-level = "Help"
 baseline = "baseline.lint.toml"
 baseline-variant = "loose"  # or "strict"
 integrations = ["phpunit"]
 
 [linter.rules]
+# Imports and namespaces.
+ambiguous-constant-access = { enabled = true }
+ambiguous-function-call = { enabled = true }
+no-fully-qualified-global-class-like = { enabled = true }
+no-fully-qualified-global-constant = { enabled = true }
+no-fully-qualified-global-function = { enabled = true, namespaced = true }
+no-redundant-use = { enabled = true }
+require-namespace = { enabled = true }
+no-side-effects-with-declarations = { enabled = true }
 
-ambiguous-function-call = { enabled = false }
-literal-named-argument = { enabled = false }
-halstead = { effort-threshold = 7000 }
+# Arrays.
+array-style = { enabled = true, level = "help", style = "short" }
 
-# Don't require `assert()` to carry a description
+# Naming.
+class-name = { enabled = true, psr = true }
+constant-name = { enabled = true }
+enum-name = { enabled = true }
+file-name = { enabled = true }
+interface-name = { enabled = true, psr = true }
+method-name = { enabled = true, camel = true, either = false }
+property-name = { enabled = true, camel = true, either = false }
+trait-name = { enabled = true, psr = true }
+variable-name = { enabled = true, camel = true, either = false, check-parameters = true }
+single-class-per-file = { enabled = true }
+no-legacy-constructor = { enabled = true }
+
+# PHP syntax and declarations.
+strict-types = { enabled = true }
+lowercase-keyword = { enabled = true }
+lowercase-type-hint = { enabled = true }
+explicit-nullable-param = { enabled = true }
+optional-param-order = { enabled = true }
+no-short-opening-tag = { enabled = true }
+no-closing-tag = { enabled = true }
+invalid-open-tag = { enabled = true, level = "help" }
+no-inline = { enabled = true }
+no-global = { enabled = true }
+no-goto = { enabled = true, level = "help" }
+no-shell-execute-string = { enabled = true }
+no-null-property-init = { enabled = true }
+no-empty-loop = { enabled = true, level = "help" }
+no-noop = { enabled = true }
+no-unused-closure-capture = { enabled = true }
+block-statement = { enabled = true, level = "help" }
+switch-continue-to-break = { enabled = true }
+
+# Expressions and values.
+identity-comparison = { enabled = true }
+use-compound-assignment = { enabled = true }
+no-redundant-final = { enabled = true }
+no-redundant-parentheses = { enabled = true }
+no-redundant-string-concat = { enabled = true }
+inline-variable-return = { enabled = true }
+no-literal-namespace-string = { enabled = true }
+prefer-self = { enabled = true }
+
+# Comments and whitespace.
+no-empty-comment = { enabled = true, level = "help" }
+no-hash-comment = { enabled = true }
+no-hash-emoji = { enabled = true }
+no-trailing-space = { enabled = true, level = "help" }
+valid-docblock = { enabled = true, level = "help" }
+missing-docs = { enabled = false }
+
+# Security and safety.
+no-debug-symbols = { enabled = true, level = "help" }
+no-error-control-operator = { enabled = true }
+no-eval = { enabled = true }
+no-ffi = { enabled = true }
+no-ini-set = { enabled = true }
+no-insecure-comparison = { enabled = true }
+no-literal-password = { enabled = true }
+no-request-variable = { enabled = true }
+no-unsafe-finally = { enabled = true }
+require-preg-quote-delimiter = { enabled = true }
+sensitive-parameter = { exclude = ["test/"] }
+tainted-data-to-sink = { enabled = true }
+
+# Generic.PHP.ForbiddenFunctions and Generic.PHP.SAPIUsage from the Laminas ruleset.
+disallowed-functions = { enabled = true, functions = [
+    { name = "chop", help = "Use rtrim() instead." },
+    { name = "close", help = "Use closedir() instead." },
+    { name = "compact", help = "Forbidden by the Laminas coding standard." },
+    { name = "delete", help = "Use unset instead." },
+    { name = "doubleval", help = "Use floatval() instead." },
+    { name = "extract", help = "Forbidden by the Laminas coding standard." },
+    { name = "fputs", help = "Use fwrite() instead." },
+    { name = "ini_alter", help = "Use ini_set() instead." },
+    { name = "is_double", help = "Use is_float() instead." },
+    { name = "is_integer", help = "Use is_int() instead." },
+    { name = "is_long", help = "Use is_int() instead." },
+    { name = "is_null", help = "Use a strict === null comparison instead." },
+    { name = "is_real", help = "Use is_float() instead." },
+    { name = "is_writeable", help = "Use is_writable() instead." },
+    { name = "join", help = "Use implode() instead." },
+    { name = "key_exists", help = "Use array_key_exists() instead." },
+    { name = "pos", help = "Use current() instead." },
+    { name = "settype", help = "Forbidden by the Laminas coding standard." },
+    { name = "show_source", help = "Use highlight_file() instead." },
+    { name = "sizeof", help = "Use count() instead." },
+    { name = "strchr", help = "Use strstr() instead." },
+    { name = "php_sapi_name", help = "Use the PHP_SAPI constant instead." },
+] }
+
+# Test and assertion configuration.
 assert-description = { exclude = ["src/", "test/"] }
+assertion-style = { enabled = true, style = "self" }
+excessive-method-length = { exclude = ["test/"] }
+excessive-parameter-list = { exclude = ["test/"] }
+halstead = { effort-threshold = 7000 }
+too-many-methods = { exclude = ["test/"] }
 
-# PHPUnit assertion style
-assertion-style = {
-    enabled = true,
-    style = "self",
-}
+# Mago defaults disabled because they are not part of, or are redundant with, the Laminas coding standard.
+braced-string-interpolation = { enabled = false }
+combine-consecutive-issets = { enabled = false }
+constant-condition = { enabled = false }
+cyclomatic-complexity = { enabled = false }
+deprecated-cast = { enabled = false }
+deprecated-shell-execute-string = { enabled = false }
+deprecated-switch-semicolon = { enabled = false }
+excessive-nesting = { enabled = false }
+explicit-octal = { enabled = false }
+function-name = { enabled = false }
+ineffective-format-ignore-next = { enabled = false }
+ineffective-format-ignore-region = { enabled = false }
+instanceof-stringable = { enabled = false }
+kan-defect = { enabled = false }
+literal-named-argument = { enabled = false }
+loop-does-not-iterate = { enabled = false }
+no-alias-function = { enabled = false }
+no-assign-in-condition = { enabled = false }
+no-boolean-flag-parameter = { enabled = false }
+no-duplicate-match-arm = { enabled = false }
+no-else-clause = { enabled = false }
+no-empty = { enabled = false }
+no-empty-catch-clause = { enabled = false }
+no-isset = { enabled = false }
+no-missing-format-argument = { enabled = false }
+no-multi-assignments = { enabled = false }
+no-nested-ternary = { enabled = false }
 
-# Allow long parameter lists in tests
-excessive-parameter-list = {
-    exclude = ["test/"],
-}
-
-too-many-methods = {
-    exclude = ["test/"],
-}
-
-# It's not unreasonable to use booleans as method arguments
-no-boolean-flag-parameter = {
-    enabled = false,
-}
-
-# Passwords in tests are not sensitive
-sensitive-parameter = {
-    exclude = ["test/"],
-}
+no-php-tag-terminator = { enabled = false }
+no-protected-in-final = { enabled = false }
+no-redundant-binary-string-prefix = { enabled = false }
+no-redundant-block = { enabled = false }
+no-redundant-continue = { enabled = false }
+no-redundant-file = { enabled = false }
+no-redundant-isset = { enabled = false }
+no-redundant-label = { enabled = false }
+no-redundant-literal-return = { enabled = false }
+no-redundant-math = { enabled = false }
+no-redundant-method-override = { enabled = false }
+no-redundant-nullsafe = { enabled = false }
+no-redundant-readonly = { enabled = false }
+no-redundant-write-visibility = { enabled = false }
+no-redundant-yield-from = { enabled = false }
+no-self-assignment = { enabled = false }
+no-shorthand-ternary = { enabled = false }
+no-sprintf-concat = { enabled = false }
+no-underscore-class = { enabled = false }
+no-unused-return-value = { enabled = false }
+no-variable-variable = { enabled = false }
+no-void-reference-return = { enabled = false }
+prefer-arrow-function = { enabled = false }
+prefer-early-continue = { enabled = false }
+prefer-first-class-callable = { enabled = false }
+prefer-null-coalescing-assignment = { enabled = false }
+prefer-static-closure = { enabled = false }
+prefer-while-loop = { enabled = false }
+readable-literal = { enabled = false }
+str-contains = { enabled = false }
+strict-behavior = { enabled = false }
+str-starts-with = { enabled = false }
+suspicious-explode-arguments = { enabled = false }
+tagged-fixme = { enabled = false }
+tagged-todo = { enabled = false }
+too-many-enum-cases = { enabled = false }
+too-many-properties = { enabled = false }
 
 #
 # Static Analyser Configuration
 #
 [analyzer]
+minimum-fail-level = "Help"
 baseline = "baseline.sa.toml"
 baseline-variant = "loose"  # or "strict"
-
-plugins = [
-    "psr-container",
-]
-
-find-unused-definitions = true
-find-unused-expressions = true
-analyze-dead-code = true
-memoize-properties = true
-check-throws = true
-check-missing-override = false
-find-unused-parameters = true
-strict-list-index-checks = true
-strict-array-index-existence = true
-allow-array-truthy-operand = false
-no-boolean-literal-comparison = false
-check-missing-type-hints = true
-register-super-globals = false
 
 ignore = [
     # Don't check for thrown exceptions in tests
     { code = "unhandled-thrown-type", in = "test/" },
 ]
 
-# Specific Exception classes to ignore
-unchecked-exception-classes = []
+find-unused-definitions = false
+memoize-properties = false
+check-throws = true
+check-dead-catch = true
+check-name-casing = true
+analyze-dead-code = true
+check-missing-type-hints = true
 
-# Exception Hierarchies to ignore
-unchecked-exceptions = [
-    "Psr\\Container\\ContainerExceptionInterface",
-]
+[guard]
+minimum-fail-level = "Help"
