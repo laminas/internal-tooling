@@ -304,31 +304,41 @@ too-many-properties = { enabled = false }
 minimum-fail-level = "Help"
 baseline = "baseline.sa.toml"
 baseline-variant = "loose"  # or "strict"
-
 plugins = [
     "psr-container",
 ]
-
 ignore = [
     # Don't check for thrown exceptions in tests
     { code = "unhandled-thrown-type", in = "test/" },
 ]
-
-find-unused-definitions = true
 find-unused-expressions = true
-analyze-dead-code = true
-memoize-properties = true
 check-throws = true
 check-dead-catch = true
-check-missing-override = false
-find-unused-parameters = true
 strict-list-index-checks = true
+register-super-globals = false
+
+# psalm parity
+find-unused-definitions = true
+memoize-properties = true
+find-unused-parameters = true
+analyze-dead-code = true
 strict-array-index-existence = true
-allow-array-truthy-operand = false
+allow-array-truthy-operand = true
 no-boolean-literal-comparison = false
 check-missing-type-hints = true
+check-closure-missing-type-hints = true
+check-arrow-function-missing-type-hints = true
 check-name-casing = true
-register-super-globals = false
+check-property-initialization = true
+check-missing-override = false
+find-overly-wide-return-types = true
+enforce-class-finality = true
+
+class-initializers = [
+    "Laminas\\Form\\Element::init",
+    "Laminas\\InputFilter\\BaseInputFilter::init",
+    "PHPUnit\\Framework\\TestCase::setUp",
+]
 
 # Specific Exception classes to ignore
 unchecked-exception-classes = []
@@ -337,3 +347,22 @@ unchecked-exception-classes = []
 unchecked-exceptions = [
     "Psr\\Container\\ContainerExceptionInterface",
 ]
+
+#
+# Guard Configuration to enforce Trait and Interface naming conventions
+#
+[guard]
+mode = "default"
+
+# Naming
+[[guard.structural.rules]]
+on = "**"
+target = "interface"
+must-be-named = "*Interface"
+reason = "Interfaces must follow the *Interface naming convention."
+
+[[guard.structural.rules]]
+on = "**"
+target = "trait"
+must-be-named = "*Trait"
+reason = "Traits must follow the *Trait naming convention."
