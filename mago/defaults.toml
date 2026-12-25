@@ -230,7 +230,7 @@ excessive-parameter-list = { exclude = ["test/"] }
 halstead = { effort-threshold = 7000 }
 too-many-methods = { exclude = ["test/"] }
 
-# Mago defaults disabled because they are not part of, or are redundant with, the Laminas coding standard.
+# Mago defaults disabled because they are not part of the Laminas coding standard.
 braced-string-interpolation = { enabled = false }
 combine-consecutive-issets = { enabled = false }
 constant-condition = { enabled = false }
@@ -305,18 +305,38 @@ minimum-fail-level = "Help"
 baseline = "baseline.sa.toml"
 baseline-variant = "loose"  # or "strict"
 
+plugins = [
+    "psr-container",
+]
+
 ignore = [
     # Don't check for thrown exceptions in tests
     { code = "unhandled-thrown-type", in = "test/" },
 ]
 
-find-unused-definitions = false
-memoize-properties = false
+find-unused-definitions = true
+find-unused-expressions = true
+analyze-dead-code = true
+memoize-properties = true
 check-throws = true
 check-dead-catch = true
-check-name-casing = true
-analyze-dead-code = true
+check-missing-override = false
+find-unused-parameters = true
+strict-list-index-checks = true
+strict-array-index-existence = true
+allow-array-truthy-operand = false
+no-boolean-literal-comparison = false
 check-missing-type-hints = true
+check-name-casing = true
+register-super-globals = false
+
+# Specific Exception classes to ignore
+unchecked-exception-classes = []
+
+# Exception Hierarchies to ignore
+unchecked-exceptions = [
+    "Psr\\Container\\ContainerExceptionInterface",
+]
 
 [guard]
 minimum-fail-level = "Help"
