@@ -23,7 +23,7 @@
     },
     "require": {
         "php": "~8.2 || ~8.3 || ~8.4 || ~8.5 || ~8.6",
-        "carthage-software/mago": "^1.51.2",
+        "carthage-software/mago": "^1.69.1",
         "composer/semver": "^3.5",
         "php-collective/toml": "^0.1.5",
         "horde/yaml": "^3.0.3"

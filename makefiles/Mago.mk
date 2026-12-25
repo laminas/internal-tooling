@@ -10,7 +10,7 @@ endif
 
 ifeq ("$(HAS_MAGO)","TRUE")
 
-QA_TARGETS := $(QA_TARGETS) mago-fmt-check mago-lint mago-sa
+QA_TARGETS := $(QA_TARGETS) mago-fmt-check mago-lint mago-sa mago-guard
 
 HELP += $(call MK_HELP,'mago-fmt','Format source code with Mago')
 mago-fmt: install
@@ -46,6 +46,11 @@ HELP += $(call MK_HELP,'mago-sa-fix','Fix fixable static analysis issues')
 mago-sa-fix: install
 	@$(DOCKER_RUN) ${DOCKER_IMAGE_NAME} vendor/bin/mago analyse --fix --format-after-fix --fail-on-remaining
 .PHONY: mago-sa-fix
+
+HELP += $(call MK_HELP,'mago-guard','Check Trait and Interface naming conventions')
+mago-guard: install
+	@$(DOCKER_RUN) ${DOCKER_IMAGE_NAME} vendor/bin/mago guard
+.PHONY: mago-guard
 
 HELP += $(call MK_HELP,'mago-set-lint-baseline','Expand the current lint baseline')
 mago-set-lint-baseline: install
