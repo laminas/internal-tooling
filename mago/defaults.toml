@@ -337,6 +337,3 @@ unchecked-exception-classes = []
 unchecked-exceptions = [
     "Psr\\Container\\ContainerExceptionInterface",
 ]
-
-[guard]
-minimum-fail-level = "Help"
